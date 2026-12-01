@@ -203,7 +203,8 @@ end
     for (url, project) in (("https://github.com/dankamongmen/notcurses", "notcurses"),
                            ("https://github.com/google/s2geometry.git", "s2geometry"),
                            ("https://github.com/apache/arrow-nanoarrow", "nanoarrow"),
-                           ("https://github.com/ROCm/llvm-project", "rocm-llvm"))
+                           ("https://github.com/ROCm/llvm-project", "rocm-llvm"),
+                           ("https://github.com/JuliaLang/llvm-project.git", "llvm"))
         @test Repology.repository_projects(url) == [project]
     end
     for (url, project, version) in (

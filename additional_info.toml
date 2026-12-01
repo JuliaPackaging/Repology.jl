@@ -139,6 +139,7 @@ url_patterns = ["^https?://(?:www\\.)?tukaani\\.org/xz/xz-(\\d[^/]*)\\.tar\\.(?:
 url_patterns = ["^https?://(?:www\\.)?zlib\\.net/(?:fossils/)?zlib-(\\d[^/]*)\\.tar\\.(?:gz|xz|bz2)$"]
 
 [llvm]
+repositories = ["https://github.com/JuliaLang/llvm-project.git"]
 url_patterns = ["^\\Qhttps://github.com/llvm/llvm-project/releases/download/llvmorg-\\E(\\d[^/]*)/(?:libclc|clang|libunwind)-\\1\\.src\\.tar\\.(?:xz|gz)$"]
 
 [nodejs]
