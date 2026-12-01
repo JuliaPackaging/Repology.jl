@@ -210,6 +210,10 @@ url_patterns = ["^https?://[^/]+/(?:pub/)?gnu/ncurses/ncurses-(\\d[^/]*)\\.tar\\
 # Repology attributes some of these tarballs to the util-linux-libuuid subpackage
 url_patterns = ["^\\Qhttps://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v\\E[^/]+\\Q/util-linux-\\E(\\d[^/]*)\\Q.tar.xz\\E$"]
 
+[iperf3]
+# Repology can attribute ESnet's iperf3 tag archives to iperf2
+url_patterns = ["^\\Qhttps://github.com/esnet/iperf/archive/\\E(?:refs/tags/)?(3\\.\\d+(?:\\.\\d+)?)\\.tar\\.gz$"]
+
 # Downstream subpackages built from these upstream tarballs (emacs:nxml-libvirt-schemas, ffmpeg-static-libs-for-sunshine,
 # node-bokehjs) can be the only Repology packages still using a given release URL
 [ffmpeg]
