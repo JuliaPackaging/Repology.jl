@@ -85,6 +85,17 @@ end
     @test Repology.tag_project(["lmdb", "openldap"], "LMDB_1.0") === nothing
 end
 
+@testset "Mesa development snapshots" begin
+    repo = "https://gitlab.freedesktop.org/mesa/mesa"
+    for sha in ("f78222dc29cdfc84135ef107e11de9b0bdd81ac5", "bac51d2931199a1e9048c7acdae155865732ad01")
+        @test identify(repo; commit=sha) == Identification("mesa", "25.2.0-devel", "override")
+    end
+    @test Repology.vercmp("mesa", "25.2.0-devel", "25.2.0-devel") == 0
+    @test Repology.vercmp("mesa", "25.2.0-devel", "25.2.0-rc1") == -1
+    @test Repology.vercmp("mesa", "25.2.0-devel", "25.3.6") == -1
+    @test Repology.vercmp("mesa", "25.2.0-devel", "19.1.2") == 1
+end
+
 @testset "handwritten source regressions" begin
     @test identify("https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz") == Identification("libiconv", "1.18", "url-pattern")
     @test identify("https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-32-bit.tar.bz2") == Identification("git-for-windows", "2.42.0.windows.2", "url-pattern")
