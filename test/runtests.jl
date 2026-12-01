@@ -231,6 +231,18 @@ end
     end
 end
 
+@testset "ESnet iperf3 tag archives" begin
+    base = "https://github.com/esnet/iperf/archive"
+    for (path, version) in (("refs/tags/3.21.tar.gz", "3.21"), ("refs/tags/3.19.1.tar.gz", "3.19.1"),
+                            ("3.7.tar.gz", "3.7"))
+        @test identify("$base/$path") == Identification("iperf3", version, "url-pattern")
+    end
+    for url in ("$base/refs/tags/2.1.9.tar.gz", "$base/refs/tags/3.21.tar.gz.asc",
+                "https://github.com/other/iperf/archive/refs/tags/3.21.tar.gz")
+        @test !any(p -> occursin(first(p), url), Repology.curated_url_patterns())
+    end
+end
+
 @testset "tag parsing" begin
     for (tag, ver) in ("R_2_8_3" => "2.8.3", "REL_16_9" => "16.9", "V_9_2_P1" => "9.2p1", "v5.9.3-stable" => "5.9.3",
                        "Release_2022_09_1" => "2022.09.1", "PCRE2-10.42" => "10.42", "openssl-3.5.8" => "3.5.8",
