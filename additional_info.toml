@@ -6,6 +6,7 @@
 #   repositories   = source repository URLs
 #   tag_patterns   = regexes extracting the version from a git tag
 #   cpes           = CPE prefixes
+#   cpe_aliases    = additional vendor:product pairs included in the exported CPE index
 #   version_scheme / version_flags = how versions compare; see `Repology.version_scheme`
 #   sources        = hand-verified one-off sources that no pattern covers, e.g. an untagged commit; checked first:
 #                    sources = [{url = "https://github.com/owner/repo.git", commit = "0123abc...", version = "1.2.3"}]
@@ -144,6 +145,7 @@ url_patterns = ["^https?://(?:www\\.)?zlib\\.net/(?:fossils/)?zlib-(\\d[^/]*)\\.
 [llvm]
 repositories = ["https://github.com/JuliaLang/llvm-project.git"]
 url_patterns = ["^\\Qhttps://github.com/llvm/llvm-project/releases/download/llvmorg-\\E(\\d[^/]*)/(?:libclc|clang|libunwind)-\\1\\.src\\.tar\\.(?:xz|gz)$"]
+cpe_aliases = ["llvm:llvm-project"]
 
 [nodejs]
 url_patterns = ["^https?://(?:www\\.)?nodejs\\.org/(?:dist|download/release)/v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/node-v\\1(?:-[^/]+)?\\.(?:tar\\.(?:gz|xz)|zip|7z)$"]
