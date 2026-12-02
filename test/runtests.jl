@@ -19,6 +19,8 @@ end
 @testset "identify provenance" begin
     @test identify("https://github.com/libexpat/libexpat/releases/download/R_2_8_3/expat-2.8.3.tar.xz") == Identification("expat", "2.8.3", "url-pattern")
     @test identify("https://zlib.net/zlib-1.2.11.tar.gz") == Identification("zlib", "1.2.11", "url-pattern")
+    @test identify("https://mirrors.kernel.org/gnu/glibc/glibc-2.19.tar.xz") == Identification("glibc", "2.19", "url-pattern")
+    @test identify("https://ftpmirror.gnu.org/glibc/glibc-2.35.tar.xz") == Identification("glibc", "2.35", "url-pattern")
     @test identify("https://github.com/libexpat/libexpat/releases/download/R_2_9_0/expat-2.9.0.tar.xz").version == "2.9.0"
     @test identify("https://github.com/wolfSSL/wolfssl/archive/refs/tags/v5.9.3-stable.tar.gz") == Identification("wolfssl", "5.9.3", "tag-scheme")
     @test identify("https://github.com/postgres/postgres/archive/refs/tags/REL_16_9.tar.gz") == Identification("postgresql", "16.9", "tag-scheme")
