@@ -47,6 +47,9 @@ url_patterns = ["^\\Qhttps://ftp.gnome.org/pub/gnome/sources/glib/\\E[^/]+\\Q/gl
 repositories = ["https://github.com/plotly/Kaleido.git"]
 url_patterns = ["^\\Qhttps://github.com/plotly/Kaleido/releases/download/v\\E(\\d.*)\\Q/kaleido_"]
 
+[glibc]
+url_patterns = ["^https?://(?:ftpmirror\\.gnu\\.org/|(?:ftp\\.gnu\\.org|mirrors\\.kernel\\.org)/gnu/)glibc/glibc-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)$"]
+
 [lerc]
 repositories = ["https://github.com/Esri/lerc"]
 url_patterns = ["^\\Qhttps://github.com/Esri/lerc/archive/refs/tags/v\\E(\\d.*)\\Q.tar.gz\\E$"]
