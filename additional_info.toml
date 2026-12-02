@@ -199,6 +199,14 @@ tag_patterns = [{regex = "^(\\d+\\.\\d+\\.\\d+-\\d+)$"}]
 # 9.2p1 is a patch release after 9.2
 version_flags = ["P_IS_PATCH"]
 
+[mesa]
+# Mesa's "VERSION" names development builds X.Y.Z-devel, before X.Y.Z-rc1.
+version_scheme = "semver"
+sources = [
+    {url = "https://gitlab.freedesktop.org/mesa/mesa", commit = "f78222dc29cdfc84135ef107e11de9b0bdd81ac5", version = "25.2.0-devel"},
+    {url = "https://gitlab.freedesktop.org/mesa/mesa", commit = "bac51d2931199a1e9048c7acdae155865732ad01", version = "25.2.0-devel"},
+]
+
 [giflib]
 url_patterns = ["^\\Qhttps://sourceforge.net/projects/giflib/files/giflib-\\E[^/]+\\Q/giflib-\\E(\\d[^/]*)\\Q.tar.gz\\E$"]
 
