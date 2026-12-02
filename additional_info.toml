@@ -326,7 +326,12 @@ repositories = ["https://github.com/ggerganov/llama.cpp.git", "https://github.co
 tag_patterns = [{regex = "^(b\\d+)$"}]
 
 [p7zip]
-repositories = ["https://github.com/p7zip-project/p7zip"]
+repositories = ["https://github.com/p7zip-project/p7zip", "https://github.com/jinfeihan57/p7zip"]
+
+[7zip]
+url_patterns = [
+    "^https://downloads\\.sourceforge\\.net/project/sevenzip/7-Zip/((\\d{2})\\.(\\d{2}))/7z\\2\\3(?:-src\\.tar\\.xz|(?:-x64)?\\.exe)$",
+]
 
 [uasm]
 repositories = ["https://github.com/Terraspace/UASM"]

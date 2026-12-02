@@ -101,6 +101,19 @@ end
     @test identify("https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-32-bit.tar.bz2") == Identification("git-for-windows", "2.42.0.windows.2", "url-pattern")
 end
 
+@testset "p7zip and 7-Zip sources" begin
+    @test identify("https://github.com/jinfeihan57/p7zip/archive/refs/tags/v17.04.tar.gz") ==
+        Identification("p7zip", "17.04", "tag-scheme")
+    @test identify("https://downloads.sourceforge.net/project/p7zip/p7zip/16.02/p7zip_16.02_src_all.tar.bz2").project == "p7zip"
+    for (version, filename) in (("19.00", "7z1900.exe"), ("21.07", "7z2107-x64.exe"), ("25.01", "7z2501-src.tar.xz"))
+        url = "https://downloads.sourceforge.net/project/sevenzip/7-Zip/$version/$filename"
+        @test identify(url) == Identification("7zip", version, "url-pattern")
+        @test !any(p -> occursin(first(p), "$url.sig"), Repology.curated_url_patterns())
+    end
+    bad_url = "https://downloads.sourceforge.net/project/sevenzip/7-Zip/25.01/7z2500-src.tar.xz"
+    @test !any(p -> occursin(first(p), bad_url), Repology.curated_url_patterns())
+end
+
 @testset "GNU mirror archives" begin
     for (project, version) in (("binutils", "2.41"), ("libiconv", "1.16")),
         prefix in ("https://ftp.gnu.org/gnu/", "https://ftp.gnu.org/pub/gnu/",
