@@ -17,7 +17,7 @@ version = "1.16"
 [[entry]]
 kind = "manual"
 url = "https://github.com/git-for-windows/git/releases/download/v2.23.0.windows.1/Git-2.23.0-32-bit.tar.bz2"
-project = "git"
+project = "git-for-windows"
 version = "2.23.0"
 [[entry]]
 kind = "manual"

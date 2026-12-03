@@ -100,7 +100,12 @@ end
 
 @testset "handwritten source regressions" begin
     @test identify("https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz") == Identification("libiconv", "1.18", "url-pattern")
-    @test identify("https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-32-bit.tar.bz2") == Identification("git-for-windows", "2.42.0.windows.2", "url-pattern")
+    @test identify("https://github.com/git-for-windows/git/releases/download/v2.23.0.windows.1/Git-2.23.0-32-bit.tar.bz2") == Identification("git-for-windows", "2.23.0", "url-pattern")
+    @test identify("https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.2/Git-2.42.0.2-32-bit.tar.bz2") == Identification("git-for-windows", "2.42.0.2", "url-pattern")
+    @test identify("https://github.com/git-for-windows/git/releases/download/v2.53.0.windows.2/Git-2.53.0.2-64-bit.tar.bz2") == Identification("git-for-windows", "2.53.0.2", "url-pattern")
+    @test Repology.vercmp("git-for-windows", "2.42.0.2", "2.40.1") == 1
+    @test Repology.vercmp("git-for-windows", "2.53.0.2", "2.53.0") == 1
+    @test Repology.vercmp("git-for-windows", "2.50.1", "2.53.0") == -1
 end
 
 @testset "p7zip and 7-Zip sources" begin
