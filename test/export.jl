@@ -88,7 +88,11 @@ end
 
 @testset "CPE aliases" begin
     cpes = gather_cpes([("llvm", "llvm:llvm"), ("qt", "qt:qtbase")], [])
-    expected = Dict("llvm" => ["llvm:llvm", "llvm:llvm-project"], "qt" => ["qt:qtbase"])
+    expected = Dict(
+        "git-for-windows" => ["git:git", "git-scm:git", "git_project:git"],
+        "llvm" => ["llvm:llvm", "llvm:llvm-project"],
+        "qt" => ["qt:qtbase"],
+    )
     @test add_cpe_aliases!(cpes) == expected
     @test add_cpe_aliases!(cpes) == expected
 end

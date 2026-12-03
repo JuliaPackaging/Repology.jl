@@ -37,6 +37,7 @@ repositories = ["https://github.com/sciapp/gr.git"]
 
 [git-for-windows]
 url_patterns = ["^\\Qhttps://github.com/git-for-windows/git/releases/download/v\\E[^/]+\\Q/Git-\\E(\\d[^/]*)-(?:32|64)\\Q-bit.tar.bz2\\E$"]
+cpe_aliases = ["git:git", "git-scm:git", "git_project:git"]
 
 [glib]
 url_patterns = ["^\\Qhttps://ftp.gnome.org/pub/gnome/sources/glib/\\E[^/]+\\Q/glib-\\E(\\d.*)\\Q.tar.xz\\E$"]
