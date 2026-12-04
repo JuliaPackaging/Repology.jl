@@ -145,7 +145,10 @@ url_patterns = ["^\\Qhttps://github.com/llvm/llvm-project/releases/download/llvm
 cpe_aliases = ["llvm:llvm-project"]
 
 [nodejs]
-url_patterns = ["^https?://(?:www\\.)?nodejs\\.org/(?:dist|download/release)/v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/node-v\\1(?:-[^/]+)?\\.(?:tar\\.(?:gz|xz)|zip|7z)$"]
+url_patterns = [
+    "^https?://(?:www\\.)?nodejs\\.org/(?:dist|download/release)/v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/node-v\\1(?:-[^/]+)?\\.(?:tar\\.(?:gz|xz)|zip|7z)$",
+    "^https?://unofficial-builds\\.nodejs\\.org/download/release/v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/node-v\\1-[^/]+\\.tar\\.(?:gz|xz)$",
+]
 
 [openspecfun]
 repositories = ["https://github.com/JuliaMath/openspecfun.git"]
