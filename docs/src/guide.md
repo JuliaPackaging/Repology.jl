@@ -90,9 +90,14 @@ are optional; consult the existing entries before adding one.
   repository. TOML strings must escape backslashes, as in the example below.
 * `cpes`: CPE prefixes for consumers of the curation file. `Repology.cpe_data()`
   reads the exported artifact's CPE data; it does not merge this field itself.
-* `version_scheme`: `"libversion"`, `"semver"`, or `"release_timestamp"`. The
-  timestamp scheme orders `YYYY-MM-DDTHH-MM-SSZ` versions chronologically,
-  ignoring case and an optional `RELEASE.` prefix.
+* `version_scheme`: `"libversion"`, `"semver"`, or `"timestamp"`. The
+  timestamp scheme orders by the first `YYYY-MM-DD` or `YYYYMMDD` date in the
+  version, with an optional time after `T`, space, `-`, or `:`. The time is
+  `HHMM` or `HHMMSS`, optionally separated by colons or hyphens. Case and
+  surrounding text (including a trailing `Z`) do not matter. A date without a
+  time compares as midnight; a version without a date cannot be compared.
+  For example, `nightly-20250723 15:54:02Z-linux` compares equal to
+  `2025-07-23T15-54-02`.
 * `version_flags`: libversion flag names `"P_IS_PATCH"` and/or `"ANY_IS_PATCH"`.
 
 ```toml
