@@ -19,8 +19,9 @@ vercmp(a::AbstractString, b::AbstractString; flags=0, a_flags=flags, b_flags=fla
 """
     VersionScheme(kind, flags, curated, features)
 
-How a project's versions compare. `kind` is `:libversion` (compared with `flags`) or `:semver` (compared as
-`VersionNumber`s). A `curated` scheme comes from `version_scheme` and/or `version_flags` in `additional_info.toml`
+How a project's versions compare. `kind` is `:libversion` (compared with `flags`), `:semver` (compared as
+`VersionNumber`s), or `:release_timestamp` (compared by UTC timestamp). A `curated` scheme comes from
+`version_scheme` and/or `version_flags` in `additional_info.toml`
 and is trusted for all versions. Otherwise the scheme is inferred from the versions Repology knows about, and
 `features` lists the ambiguous version features (see [`version_features`](@ref)) the project uses in its releases.
 """
@@ -82,7 +83,7 @@ function version_scheme(project)
     info = get(additional_info(), something(project, ""), Dict{String,Any}())
     if haskey(info, "version_scheme") || haskey(info, "version_flags")
         kind = Symbol(get(info, "version_scheme", "libversion"))
-        kind in (:libversion, :semver) || throw(ArgumentError("unknown version_scheme $kind for $project"))
+        kind in (:libversion, :semver, :release_timestamp) || throw(ArgumentError("unknown version_scheme $kind for $project"))
         flags = reduce(|, (VERSION_FLAGS[f] for f in get(info, "version_flags", String[])); init=Cint(0))
         return VersionScheme(kind, flags, true, Set{Symbol}())
     end
@@ -105,6 +106,8 @@ with a hyphenated number.
 """
 vercmp(project::Union{AbstractString,Nothing}, a::AbstractString, b::AbstractString) =
     vercmp(version_scheme(project), a, b)
+const RELEASE_TIMESTAMP = r"\A(?:release\.)?([0-9]{4}-[0-9]{2}-[0-9]{2}t[0-9]{2}-[0-9]{2}-[0-9]{2}z)\z"i
+
 function vercmp(scheme::VersionScheme, a::AbstractString, b::AbstractString)
     if scheme.kind === :semver
         va, vb = tryparse(VersionNumber, a), tryparse(VersionNumber, b)
@@ -112,6 +115,10 @@ function vercmp(scheme::VersionScheme, a::AbstractString, b::AbstractString)
         # SemVer precedence ignores build metadata, but VersionNumber comparisons don't
         precedence(v) = VersionNumber(v.major, v.minor, v.patch, v.prerelease, ())
         return cmp(precedence(va), precedence(vb))
+    elseif scheme.kind === :release_timestamp
+        ma, mb = match(RELEASE_TIMESTAMP, a), match(RELEASE_TIMESTAMP, b)
+        (isnothing(ma) || isnothing(mb)) && return nothing
+        return cmp(lowercase(only(ma.captures)), lowercase(only(mb.captures)))
     end
     scheme.curated || (version_features(a) ⊆ scheme.features && version_features(b) ⊆ scheme.features) || return nothing
     return vercmp(a, b; flags=scheme.flags)

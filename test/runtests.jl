@@ -345,6 +345,12 @@ end
     @test vercmp("imagemagick", "7.1.2-10", "7.1.2-9") == 1
     @test vercmp("openssh", "9.2p1", "9.2") == 1
     @test vercmp("openssh", "9.3", "9.2p2") == 1
+    @test vercmp("minio", "2025-07-23T15-54-02Z", "2025-07-23T15-54-02Z") == 0
+    @test vercmp("minio", "2025-07-23T15-54-02Z", "release.2025-07-23t15-54-02z") == 0
+    @test vercmp("minio", "2022-07-08T00-05-23Z", "RELEASE.2024-06-06T09-36-42Z") == -1
+    @test vercmp("minio", "2025-07-23T15-54-02Z", "2025-02-28t09-55-16z") == 1
+    @test vercmp("minio", "RELEASE.2025-07-23T15-54-03Z", "2025-07-23T15-54-02Z") == 1
+    @test vercmp("minio", "2025-07-23T15-54-02Z", "1.2.0") === nothing
     semver = VersionScheme(:semver, 0, true, Set{Symbol}())
     @test vercmp(semver, "1.2.0-1", "1.2.0") == -1
     @test vercmp(semver, "1.2.0-dev", "1.2.0") == -1

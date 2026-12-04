@@ -90,7 +90,9 @@ are optional; consult the existing entries before adding one.
   repository. TOML strings must escape backslashes, as in the example below.
 * `cpes`: CPE prefixes for consumers of the curation file. `Repology.cpe_data()`
   reads the exported artifact's CPE data; it does not merge this field itself.
-* `version_scheme`: `"libversion"` or `"semver"`.
+* `version_scheme`: `"libversion"`, `"semver"`, or `"release_timestamp"`. The
+  timestamp scheme orders `YYYY-MM-DDTHH-MM-SSZ` versions chronologically,
+  ignoring case and an optional `RELEASE.` prefix.
 * `version_flags`: libversion flag names `"P_IS_PATCH"` and/or `"ANY_IS_PATCH"`.
 
 ```toml
