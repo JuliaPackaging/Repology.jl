@@ -137,6 +137,7 @@ end
                 "https://www.python.org/ftp/python/3.11.12/Python-3.11.12.tar.xz.asc",
                 "https://nodejs.org/dist/v16.0.0/node-v18.0.0-linux-x64.tar.gz",
                 "https://nodejs.org/dist/v16.0.0/SHASUMS256.txt",
+                "https://unofficial-builds.nodejs.org/download/release/v24.18.0/node-v24.17.0-linux-x64-musl.tar.gz",
                 "https://ftp.gnu.org/gnu/binutils/binutils-2.41.tar.xz.sig",
                 "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.16.tar.gz.sig",
                 "https://github.com/denoland/deno/releases/download/v2.9.8/deno.zip.sha256sum")
@@ -147,6 +148,8 @@ end
 @testset "curated export regressions" begin
     @test Repology.repository_projects("https://github.com/intel/opencl-clang") == ["opencl-clang"]
     for (url, project, version) in (
+        ("https://unofficial-builds.nodejs.org/download/release/v24.18.0/node-v24.18.0-linux-x64-musl.tar.gz", "nodejs", "24.18.0"),
+        ("https://unofficial-builds.nodejs.org/download/release/v24.18.0/node-v24.18.0-linux-arm64-musl.tar.gz", "nodejs", "24.18.0"),
         ("https://ftp.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz", "gnumpc", "1.3.1"),
         ("https://ftpmirror.gnu.org/mpc/mpc-1.3.1.tar.lz", "gnumpc", "1.3.1"),
         ("https://downloads.sourceforge.net/sourceforge/mpg123/mpg123-1.29.3.tar.bz2", "mpg123", "1.29.3"),
