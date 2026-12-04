@@ -325,6 +325,7 @@ tag_patterns = [{regex = "^v(\\d+\\.\\d+\\.\\d+-\\d+)$"}]
 
 [minio]
 tag_patterns = [{regex = "^RELEASE\\.(\\d{4}-\\d\\d-\\d\\dT\\d\\d-\\d\\d-\\d\\dZ)$"}]
+version_scheme = "timestamp"
 
 ["llama.cpp"]
 repositories = ["https://github.com/ggerganov/llama.cpp.git", "https://github.com/ggml-org/llama.cpp.git"]
